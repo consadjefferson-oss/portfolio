@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Portfolio</title>
+  <style>
+    :root {
+      --bg-image: url("sunset.jpg");
+      --text: #e6eef3;
+      --muted: #9aa7b2;
+      --card: rgba(0,0,0,0.55);
+    }
+    body.light {
+      --bg-image: url("sunrise.jpg");
+      --text: #1a1a1a;
+      --muted: #555;
+      --card: rgba(255,255,255,0.85);
+    }
+
+    body {
+      margin:0;
+      font-family: 'Inter', sans-serif;
+      background: var(--bg-image) no-repeat center center fixed;
+      background-size: cover;
+      color: var(--text);
+      transition: background 1s ease, color 0.5s ease;
+    }
+    header, nav, section, footer {
+      background: var(--card);
+      border-radius: 10px;
+      margin: 12px auto;
+      padding: 16px;
+      transition: background 0.8s ease, color 0.5s ease;
+      width: min(92%, 1100px);
+    }
+
+    header .profile-box {
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      gap:12px;
+      text-align:center;
+    }
+    header img {
+      width:100px;
+      height:100px;
+      border-radius:50%;
+      object-fit:cover;
+      cursor:pointer;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.6);
+    }
+
+    .verified {
+      color: #1DA1F2;
+      font-size: 20px;
+      margin-left: 6px;
+      vertical-align: middle;
+    }
+
+    .theme-toggle {
+      margin-left: auto;
+      cursor: pointer;
+      border: none;
+      padding: 6px 12px;
+      border-radius: 20px;
+      font-size: 14px;
+      font-weight: 600;
+      background: rgba(255,255,255,0.15);
+      color: var(--text);
+      transition: background 0.3s;
+    }
+    .theme-toggle:hover {
+      background: rgba(255,255,255,0.3);
+    }
+
+    a {
+      color: var(--text);
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.3s, text-shadow 0.3s;
+    }
+    a:hover {
+      color: var(--muted);
+      text-shadow: 0 0 6px rgba(255,255,255,0.4);
+    }
+
+    section h2 {
+      font-size: 22px;
+      margin-bottom: 10px;
+      color: var(--text);
+    }
+
+    /* Gallery Grid */
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 16px;
+      margin-top: 12px;
+    }
+    .gallery img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      border-radius: 10px;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+      transition: transform 0.3s;
+    }
+    .gallery img:hover {
+      transform: scale(1.05);
+    }
+
+    footer {
+      text-align: center;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    /* Modal */
+    #imgModal {
+      display: none;
+      position: fixed;
+      z-index: 9999;
+      left: 0; top: 0;
+      width: 100%; height: 100%;
+      background: rgba(0,0,0,0.85);
+      justify-content: center;
+      align-items: center;
+    }
+    #imgModal img {
+      max-width: 90%;
+      max-height: 80%;
+      border-radius: 12px;
+      box-shadow: 0 0 20px rgba(0,0,0,0.7);
+    }
+    #imgModal span {
+      position: absolute;
+      top: 20px; right: 30px;
+      font-size: 32px;
+      font-weight: bold;
+      color: white;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="profile-box">
+      <img src="profile.jpg" alt="Profile Picture" class="clickable-pic">
+      <h1>Jefferson Consad <span class="verified">✔️</span></h1>
+      <p>Bae Suzy bf: "So many interests, so much to love in life."</p>
+    </div>
+  </header>
+
+  <!-- Navigation -->
+  <nav>
+    <div style="display:flex; gap:18px; align-items:center;">
+      <a href="#about">About</a>
+      <a href="#interests">Interests</a>
+      <a href="#favorites">Favorites</a>
+      <a href="#contact">Contact</a>
+      <button class="theme-toggle" id="themeBtn">🌅 Light Mode</button>
+    </div>
+  </nav>
+
+  <!-- About -->
+  <section id="about">
+    <h2>About Me</h2>
+    <p>Hello! I'm Jefferson. I like to play basketball, enjoy online games, listen to music, and watch movies. But for me watching K-drama is the best way to relax and escape stress.</p>
+  </section>
+
+  <!-- Interests -->
+  <section id="interests">
+    <h2>My Interests</h2>
+    <ul>
+      <li>🏀 Playing Basketball</li>
+      <li>🎮 Playing Online Games</li>
+      <li>🎶 Listening to Music</li>
+      <li>🎬 Watching Movies</li>
+      <li>📺 Watching K-Drama (my favorite way to relax!)</li>
+    </ul>
+  </section>
+
+  <!-- Favorites -->
+  <section id="favorites">
+    <h2>My Top Picks</h2>
+
+    <h3>🎬 Top 3 Movies</h3>
+    <div class="gallery">
+      <img src="movie1.jpg" alt="Movie 1" class="clickable-pic">
+      <img src="movie2.jpg" alt="Movie 2" class="clickable-pic">
+      <img src="movie3.jpg" alt="Movie 3" class="clickable-pic">
+    </div>
+
+    <h3>📺 Top 3 K-Drama</h3>
+    <div class="gallery">
+      <img src="kdrama1.jpg" alt="Kdrama 1" class="clickable-pic">
+      <img src="kdrama2.jpg" alt="Kdrama 2" class="clickable-pic">
+      <img src="kdrama3.jpg" alt="Kdrama 3" class="clickable-pic">
+    </div>
+
+    <h3>🎤 Top 3 Singer Artists</h3>
+    <div class="gallery">
+      <img src="artist1.jpg" alt="Artist 1" class="clickable-pic">
+      <img src="artist2.jpg" alt="Artist 2" class="clickable-pic">
+      <img src="artist3.jpg" alt="Artist 3" class="clickable-pic">
+    </div>
+
+    <h3>🌟 Top 3 K-Drama Actresses</h3>
+    <div class="gallery">
+      <img src="actress1.jpg" alt="Actress 1" class="clickable-pic">
+      <img src="actress2.jpg" alt="Actress 2" class="clickable-pic">
+      <img src="actress3.jpg" alt="Actress 3" class="clickable-pic">
+    </div>
+
+    <h3>🎮 Top 3 Online Games</h3>
+    <div class="gallery">
+      <img src="game1.jpg" alt="Game 1" class="clickable-pic">
+      <img src="game2.jpg" alt="Game 2" class="clickable-pic">
+      <img src="game3.jpg" alt="Game 3" class="clickable-pic">
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact">
+    <h2>Contact Me</h2>
+    <p>Email: <a href="mailto:jeffersonconsad@gmail.com">jeffersonconsad@gmail.com</a></p>
+    <p>IG: <a href="#">@cho.ychoy</a></p>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2025 Jefferson Consad | All Rights Reserved</p>
+  </footer>
+
+  <!-- Modal -->
+  <div id="imgModal">
+    <span id="closeModal">&times;</span>
+    <img id="modalImg" src="">
+  </div>
+
+  <script>
+    const themeBtn = document.getElementById("themeBtn");
+    themeBtn.addEventListener("click", () => {
+      document.body.classList.toggle("light");
+      if (document.body.classList.contains("light")) {
+        themeBtn.textContent = "🌆 Dark Mode";
+      } else {
+        themeBtn.textContent = "🌅 Light Mode";
+      }
+    });
+
+    const modal = document.getElementById("imgModal");
+    const modalImg = document.getElementById("modalImg");
+    const closeModal = document.getElementById("closeModal");
+
+    document.querySelectorAll(".clickable-pic").forEach(img => {
+      img.addEventListener("click", () => {
+        modal.style.display = "flex";
+        modalImg.src = img.src;
+      });
+    });
+
+    closeModal.onclick = () => { modal.style.display = "none"; };
+    modal.onclick = (e) => { if (e.target === modal) modal.style.display = "none"; };
+  </script>
+</body>
+</html>
